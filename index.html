@@ -43,7 +43,6 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
     }
 
-    /* 상단 타이틀 바 */
     .top-bar {
       display: flex;
       flex-wrap: wrap;
@@ -108,7 +107,6 @@
       background: #374151;
     }
 
-    /* 상단 영역: 좌측 KPI + 우측 슬라이서 */
     .top-grid {
       display: grid;
       grid-template-columns: 1.55fr 1fr;
@@ -157,7 +155,6 @@
       margin-top: 3px;
     }
 
-    /* 슬라이서 영역 */
     .slicer-panel {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -215,7 +212,6 @@
       cursor: pointer;
     }
 
-    /* 중단 / 하단 차트 그리드 */
     .mid-grid {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
@@ -306,7 +302,6 @@
 </head>
 <body>
   <div class="dashboard-shell">
-    <!-- 상단 헤더 & 필터 상태 -->
     <div class="top-bar">
       <div class="title-pill">커머스 매출 데이터 분석</div>
       <div class="status-controls">
@@ -315,7 +310,6 @@
       </div>
     </div>
 
-    <!-- KPI 카드 + 슬라이서 -->
     <div class="top-grid">
       <div class="kpi-row">
         <div class="kpi-card">
@@ -356,7 +350,6 @@
       </div>
     </div>
 
-    <!-- 중단 차트: 채널별 매출액·영업이익 / 상품별 매출액·영업이익 -->
     <div class="mid-grid">
       <div class="chart-card">
         <div class="chart-banner">채널별 매출액 · 영업이익</div>
@@ -381,7 +374,6 @@
       </div>
     </div>
 
-    <!-- 하단 차트: 카테고리별 매출액·영업이익·판매수량 / 고객 연령대별 판매수량 / 회원 등급별 판매수량 -->
     <div class="bot-grid">
       <div class="chart-card">
         <div class="chart-banner">카테고리별 매출액 · 영업이익 · 판매수량</div>
@@ -414,11 +406,1569 @@
   </div>
 
   <script>
-    // 엑셀 [커머스_판매데이터] 시트 원본 450건 데이터
-    // 아래 배열을 교체하면 다른 커머스 데이터로도 동일하게 대시보드를 운영할 수 있습니다.
-    const RAW_DATA = __RAW_DATA_PLACEHOLDER__;
+    const RAW_DATA = [
+  {
+    "region": "수도권",
+    "channel": "자사몰",
+    "source": "이메일",
+    "category": "뷰티",
+    "product": "수분 세럼",
+    "age": "40대",
+    "grade": "일반",
+    "sales": 768000,
+    "profit": 206600,
+    "qty": 24,
+    "rating": 4.0
+  },
+  {
+    "region": "영남권",
+    "channel": "소셜커머스",
+    "source": "SNS",
+    "category": "뷰티",
+    "product": "수분 세럼",
+    "age": "40대",
+    "grade": "VIP",
+    "sales": 168000,
+    "profit": 53900,
+    "qty": 7,
+    "rating": 3.8
+  },
+  {
+    "region": "영남권",
+    "channel": "오픈마켓",
+    "source": "추천인",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "10대",
+    "grade": "일반",
+    "sales": 600000,
+    "profit": 215800,
+    "qty": 25,
+    "rating": 4.2
+  },
+  {
+    "region": "호남권",
+    "channel": "자사몰",
+    "source": "자연유입",
+    "category": "생활",
+    "product": "스테인리스 텀블러",
+    "age": "10대",
+    "grade": "VIP",
+    "sales": 384000,
+    "profit": 130800,
+    "qty": 12,
+    "rating": 4.8
+  },
+  {
+    "region": "수도권",
+    "channel": "오픈마켓",
+    "source": "추천인",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "10대",
+    "grade": "일반",
+    "sales": 640000,
+    "profit": 214700,
+    "qty": 20,
+    "rating": 4.6
+  },
+  {
+    "region": "충청권",
+    "channel": "라이브커머스",
+    "source": "SNS",
+    "category": "뷰티",
+    "product": "시카 크림",
+    "age": "30대",
+    "grade": "VIP",
+    "sales": 405000,
+    "profit": 140600,
+    "qty": 9,
+    "rating": 4.2
+  },
+  {
+    "region": "호남권",
+    "channel": "소셜커머스",
+    "source": "추천인",
+    "category": "뷰티",
+    "product": "톤업 선크림",
+    "age": "50대 이상",
+    "grade": "일반",
+    "sales": 504000,
+    "profit": 164700,
+    "qty": 21,
+    "rating": 4.1
+  },
+  {
+    "region": "수도권",
+    "channel": "오픈마켓",
+    "source": "이메일",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "30대",
+    "grade": "일반",
+    "sales": 144000,
+    "profit": 54900,
+    "qty": 8,
+    "rating": 4.3
+  },
+  {
+    "region": "강원/제주",
+    "channel": "라이브커머스",
+    "source": "이메일",
+    "category": "생활",
+    "product": "아로마 디퓨저",
+    "age": "40대",
+    "grade": "VIP",
+    "sales": 945000,
+    "profit": 234900,
+    "qty": 21,
+    "rating": 4.0
+  },
+  {
+    "region": "수도권",
+    "channel": "자사몰",
+    "source": "SNS",
+    "category": "생활",
+    "product": "아로마 디퓨저",
+    "age": "20대",
+    "grade": "VIP",
+    "sales": 192000,
+    "profit": 61800,
+    "qty": 8,
+    "rating": 3.9
+  },
+  {
+    "region": "강원/제주",
+    "channel": "라이브커머스",
+    "source": "이메일",
+    "category": "생활",
+    "product": "극세사 타월",
+    "age": "10대",
+    "grade": "VIP",
+    "sales": 135000,
+    "profit": 40000,
+    "qty": 3,
+    "rating": 5.0
+  },
+  {
+    "region": "충청권",
+    "channel": "소셜커머스",
+    "source": "SNS",
+    "category": "뷰티",
+    "product": "톤업 선크림",
+    "age": "40대",
+    "grade": "일반",
+    "sales": 576000,
+    "profit": 215300,
+    "qty": 18,
+    "rating": 4.2
+  },
+  {
+    "region": "충청권",
+    "channel": "오픈마켓",
+    "source": "SNS",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "30대",
+    "grade": "일반",
+    "sales": 600000,
+    "profit": 192900,
+    "qty": 25,
+    "rating": 3.9
+  },
+  {
+    "region": "충청권",
+    "channel": "오픈마켓",
+    "source": "검색광고",
+    "category": "뷰티",
+    "product": "톤업 선크림",
+    "age": "20대",
+    "grade": "VIP",
+    "sales": 495000,
+    "profit": 110800,
+    "qty": 11,
+    "rating": 4.9
+  },
+  {
+    "region": "강원/제주",
+    "channel": "오픈마켓",
+    "source": "SNS",
+    "category": "뷰티",
+    "product": "수분 세럼",
+    "age": "40대",
+    "grade": "VIP",
+    "sales": 1080000,
+    "profit": 413900,
+    "qty": 24,
+    "rating": 5.0
+  },
+  {
+    "region": "강원/제주",
+    "channel": "오픈마켓",
+    "source": "추천인",
+    "category": "패션",
+    "product": "와이드 슬랙스",
+    "age": "40대",
+    "grade": "VIP",
+    "sales": 986000,
+    "profit": 300400,
+    "qty": 17,
+    "rating": 4.1
+  },
+  {
+    "region": "충청권",
+    "channel": "자사몰",
+    "source": "이메일",
+    "category": "식품",
+    "product": "저당 그래놀라",
+    "age": "50대 이상",
+    "grade": "일반",
+    "sales": 765000,
+    "profit": 186800,
+    "qty": 17,
+    "rating": 4.1
+  },
+  {
+    "region": "수도권",
+    "channel": "라이브커머스",
+    "source": "검색광고",
+    "category": "패션",
+    "product": "오버핏 후드티",
+    "age": "50대 이상",
+    "grade": "일반",
+    "sales": 216000,
+    "profit": 74800,
+    "qty": 3,
+    "rating": 4.1
+  },
+  {
+    "region": "강원/제주",
+    "channel": "소셜커머스",
+    "source": "SNS",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "40대",
+    "grade": "골드",
+    "sales": 384000,
+    "profit": 125900,
+    "qty": 16,
+    "rating": 4.7
+  },
+  {
+    "region": "호남권",
+    "channel": "자사몰",
+    "source": "검색광고",
+    "category": "패션",
+    "product": "오버핏 후드티",
+    "age": "10대",
+    "grade": "골드",
+    "sales": 288000,
+    "profit": 88200,
+    "qty": 4,
+    "rating": 4.3
+  },
+  {
+    "region": "호남권",
+    "channel": "오픈마켓",
+    "source": "추천인",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "40대",
+    "grade": "일반",
+    "sales": 192000,
+    "profit": 49500,
+    "qty": 8,
+    "rating": 4.3
+  },
+  {
+    "region": "수도권",
+    "channel": "자사몰",
+    "source": "SNS",
+    "category": "뷰티",
+    "product": "시카 크림",
+    "age": "20대",
+    "grade": "골드",
+    "sales": 324000,
+    "profit": 74600,
+    "qty": 18,
+    "rating": 5.0
+  },
+  {
+    "region": "수도권",
+    "channel": "소셜커머스",
+    "source": "추천인",
+    "category": "생활",
+    "product": "아로마 디퓨저",
+    "age": "40대",
+    "grade": "골드",
+    "sales": 315000,
+    "profit": 126200,
+    "qty": 7,
+    "rating": 4.0
+  },
+  {
+    "region": "영남권",
+    "channel": "라이브커머스",
+    "source": "SNS",
+    "category": "생활",
+    "product": "극세사 타월",
+    "age": "10대",
+    "grade": "VIP",
+    "sales": 1392000,
+    "profit": 490500,
+    "qty": 24,
+    "rating": 4.4
+  },
+  {
+    "region": "강원/제주",
+    "channel": "오픈마켓",
+    "source": "검색광고",
+    "category": "뷰티",
+    "product": "톤업 선크림",
+    "age": "50대 이상",
+    "grade": "일반",
+    "sales": 198000,
+    "profit": 45500,
+    "qty": 11,
+    "rating": 4.4
+  },
+  {
+    "region": "수도권",
+    "channel": "오픈마켓",
+    "source": "이메일",
+    "category": "패션",
+    "product": "오버핏 후드티",
+    "age": "50대 이상",
+    "grade": "일반",
+    "sales": 360000,
+    "profit": 127800,
+    "qty": 20,
+    "rating": 4.1
+  },
+  {
+    "region": "충청권",
+    "channel": "오픈마켓",
+    "source": "추천인",
+    "category": "뷰티",
+    "product": "시카 크림",
+    "age": "20대",
+    "grade": "골드",
+    "sales": 1276000,
+    "profit": 425000,
+    "qty": 22,
+    "rating": 4.2
+  },
+  {
+    "region": "수도권",
+    "channel": "자사몰",
+    "source": "자연유입",
+    "category": "생활",
+    "product": "스테인리스 텀블러",
+    "age": "50대 이상",
+    "grade": "VIP",
+    "sales": 1584000,
+    "profit": 443500,
+    "qty": 22,
+    "rating": 4.2
+  },
+  {
+    "region": "충청권",
+    "channel": "자사몰",
+    "source": "SNS",
+    "category": "뷰티",
+    "product": "수분 세럼",
+    "age": "30대",
+    "grade": "골드",
+    "sales": 432000,
+    "profit": 138700,
+    "qty": 18,
+    "rating": 4.0
+  },
+  {
+    "region": "강원/제주",
+    "channel": "자사몰",
+    "source": "이메일",
+    "category": "패션",
+    "product": "와이드 슬랙스",
+    "age": "30대",
+    "grade": "VIP",
+    "sales": 1296000,
+    "profit": 363500,
+    "qty": 18,
+    "rating": 5.0
+  },
+  {
+    "region": "영남권",
+    "channel": "라이브커머스",
+    "source": "추천인",
+    "category": "뷰티",
+    "product": "수분 세럼",
+    "age": "50대 이상",
+    "grade": "일반",
+    "sales": 162000,
+    "profit": 64500,
+    "qty": 9,
+    "rating": 4.7
+  },
+  {
+    "region": "충청권",
+    "channel": "자사몰",
+    "source": "검색광고",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "40대",
+    "grade": "골드",
+    "sales": 1584000,
+    "profit": 618700,
+    "qty": 22,
+    "rating": 4.4
+  },
+  {
+    "region": "호남권",
+    "channel": "소셜커머스",
+    "source": "이메일",
+    "category": "뷰티",
+    "product": "수분 세럼",
+    "age": "10대",
+    "grade": "일반",
+    "sales": 264000,
+    "profit": 91700,
+    "qty": 11,
+    "rating": 4.1
+  },
+  {
+    "region": "강원/제주",
+    "channel": "오픈마켓",
+    "source": "자연유입",
+    "category": "뷰티",
+    "product": "톤업 선크림",
+    "age": "20대",
+    "grade": "일반",
+    "sales": 290000,
+    "profit": 65900,
+    "qty": 5,
+    "rating": 4.2
+  },
+  {
+    "region": "수도권",
+    "channel": "라이브커머스",
+    "source": "이메일",
+    "category": "식품",
+    "product": "저당 그래놀라",
+    "age": "40대",
+    "grade": "VIP",
+    "sales": 64000,
+    "profit": 16800,
+    "qty": 2,
+    "rating": 4.1
+  },
+  {
+    "region": "충청권",
+    "channel": "소셜커머스",
+    "source": "SNS",
+    "category": "패션",
+    "product": "오버핏 후드티",
+    "age": "30대",
+    "grade": "일반",
+    "sales": 144000,
+    "profit": 57100,
+    "qty": 6,
+    "rating": 3.8
+  },
+  {
+    "region": "호남권",
+    "channel": "라이브커머스",
+    "source": "추천인",
+    "category": "뷰티",
+    "product": "시카 크림",
+    "age": "20대",
+    "grade": "일반",
+    "sales": 90000,
+    "profit": 23800,
+    "qty": 2,
+    "rating": 4.8
+  },
+  {
+    "region": "충청권",
+    "channel": "라이브커머스",
+    "source": "이메일",
+    "category": "뷰티",
+    "product": "톤업 선크림",
+    "age": "40대",
+    "grade": "VIP",
+    "sales": 315000,
+    "profit": 90000,
+    "qty": 7,
+    "rating": 4.8
+  },
+  {
+    "region": "충청권",
+    "channel": "자사몰",
+    "source": "검색광고",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "50대 이상",
+    "grade": "골드",
+    "sales": 128000,
+    "profit": 32700,
+    "qty": 4,
+    "rating": 5.0
+  },
+  {
+    "region": "호남권",
+    "channel": "오픈마켓",
+    "source": "추천인",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "10대",
+    "grade": "VIP",
+    "sales": 495000,
+    "profit": 168900,
+    "qty": 11,
+    "rating": 4.4
+  },
+  {
+    "region": "영남권",
+    "channel": "라이브커머스",
+    "source": "자연유입",
+    "category": "생활",
+    "product": "스테인리스 텀블러",
+    "age": "10대",
+    "grade": "VIP",
+    "sales": 986000,
+    "profit": 352400,
+    "qty": 17,
+    "rating": 4.9
+  },
+  {
+    "region": "충청권",
+    "channel": "라이브커머스",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "30대",
+    "grade": "골드",
+    "sales": 792000,
+    "profit": 308600,
+    "qty": 11,
+    "rating": 4.7
+  },
+  {
+    "region": "영남권",
+    "channel": "라이브커머스",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "50대 이상",
+    "grade": "일반",
+    "sales": 120000,
+    "profit": 36500,
+    "qty": 5,
+    "rating": 4.9
+  },
+  {
+    "region": "충청권",
+    "channel": "소셜커머스",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "저당 그래놀라",
+    "age": "40대",
+    "grade": "VIP",
+    "sales": 315000,
+    "profit": 118800,
+    "qty": 7,
+    "rating": 4.5
+  },
+  {
+    "region": "강원/제주",
+    "channel": "라이브커머스",
+    "source": "검색광고",
+    "category": "패션",
+    "product": "경량 패딩",
+    "age": "20대",
+    "grade": "VIP",
+    "sales": 1152000,
+    "profit": 292500,
+    "qty": 16,
+    "rating": 3.9
+  },
+  {
+    "region": "호남권",
+    "channel": "자사몰",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "40대",
+    "grade": "VIP",
+    "sales": 168000,
+    "profit": 37800,
+    "qty": 7,
+    "rating": 4.1
+  },
+  {
+    "region": "수도권",
+    "channel": "자사몰",
+    "source": "자연유입",
+    "category": "패션",
+    "product": "경량 패딩",
+    "age": "20대",
+    "grade": "일반",
+    "sales": 1035000,
+    "profit": 330000,
+    "qty": 23,
+    "rating": 4.1
+  },
+  {
+    "region": "영남권",
+    "channel": "소셜커머스",
+    "source": "이메일",
+    "category": "생활",
+    "product": "스테인리스 텀블러",
+    "age": "50대 이상",
+    "grade": "VIP",
+    "sales": 432000,
+    "profit": 174300,
+    "qty": 18,
+    "rating": 3.9
+  },
+  {
+    "region": "강원/제주",
+    "channel": "소셜커머스",
+    "source": "SNS",
+    "category": "식품",
+    "product": "저당 그래놀라",
+    "age": "40대",
+    "grade": "골드",
+    "sales": 1440000,
+    "profit": 573700,
+    "qty": 20,
+    "rating": 4.3
+  },
+  {
+    "region": "영남권",
+    "channel": "라이브커머스",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "10대",
+    "grade": "VIP",
+    "sales": 672000,
+    "profit": 250800,
+    "qty": 21,
+    "rating": 4.4
+  },
+  {
+    "region": "영남권",
+    "channel": "오픈마켓",
+    "source": "SNS",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "40대",
+    "grade": "VIP",
+    "sales": 288000,
+    "profit": 81800,
+    "qty": 9,
+    "rating": 4.4
+  },
+  {
+    "region": "호남권",
+    "channel": "소셜커머스",
+    "source": "검색광고",
+    "category": "패션",
+    "product": "경량 패딩",
+    "age": "20대",
+    "grade": "골드",
+    "sales": 126000,
+    "profit": 38200,
+    "qty": 7,
+    "rating": 4.2
+  },
+  {
+    "region": "호남권",
+    "channel": "소셜커머스",
+    "source": "검색광고",
+    "category": "생활",
+    "product": "극세사 타월",
+    "age": "30대",
+    "grade": "골드",
+    "sales": 414000,
+    "profit": 162000,
+    "qty": 23,
+    "rating": 4.7
+  },
+  {
+    "region": "영남권",
+    "channel": "소셜커머스",
+    "source": "SNS",
+    "category": "생활",
+    "product": "아로마 디퓨저",
+    "age": "30대",
+    "grade": "골드",
+    "sales": 1296000,
+    "profit": 475500,
+    "qty": 18,
+    "rating": 4.8
+  },
+  {
+    "region": "영남권",
+    "channel": "소셜커머스",
+    "source": "SNS",
+    "category": "생활",
+    "product": "스테인리스 텀블러",
+    "age": "50대 이상",
+    "grade": "VIP",
+    "sales": 416000,
+    "profit": 147200,
+    "qty": 13,
+    "rating": 4.8
+  },
+  {
+    "region": "호남권",
+    "channel": "오픈마켓",
+    "source": "자연유입",
+    "category": "뷰티",
+    "product": "시카 크림",
+    "age": "20대",
+    "grade": "일반",
+    "sales": 1102000,
+    "profit": 388600,
+    "qty": 19,
+    "rating": 3.9
+  },
+  {
+    "region": "호남권",
+    "channel": "라이브커머스",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "저당 그래놀라",
+    "age": "30대",
+    "grade": "일반",
+    "sales": 264000,
+    "profit": 82100,
+    "qty": 11,
+    "rating": 4.2
+  },
+  {
+    "region": "영남권",
+    "channel": "자사몰",
+    "source": "검색광고",
+    "category": "생활",
+    "product": "스테인리스 텀블러",
+    "age": "10대",
+    "grade": "일반",
+    "sales": 1392000,
+    "profit": 320700,
+    "qty": 24,
+    "rating": 4.9
+  },
+  {
+    "region": "수도권",
+    "channel": "오픈마켓",
+    "source": "자연유입",
+    "category": "패션",
+    "product": "오버핏 후드티",
+    "age": "30대",
+    "grade": "골드",
+    "sales": 480000,
+    "profit": 128500,
+    "qty": 20,
+    "rating": 4.4
+  },
+  {
+    "region": "영남권",
+    "channel": "라이브커머스",
+    "source": "검색광고",
+    "category": "패션",
+    "product": "경량 패딩",
+    "age": "50대 이상",
+    "grade": "일반",
+    "sales": 1440000,
+    "profit": 523700,
+    "qty": 20,
+    "rating": 4.7
+  },
+  {
+    "region": "수도권",
+    "channel": "오픈마켓",
+    "source": "검색광고",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "30대",
+    "grade": "VIP",
+    "sales": 990000,
+    "profit": 296300,
+    "qty": 22,
+    "rating": 4.7
+  },
+  {
+    "region": "수도권",
+    "channel": "라이브커머스",
+    "source": "검색광고",
+    "category": "뷰티",
+    "product": "톤업 선크림",
+    "age": "40대",
+    "grade": "골드",
+    "sales": 64000,
+    "profit": 20900,
+    "qty": 2,
+    "rating": 4.6
+  },
+  {
+    "region": "영남권",
+    "channel": "소셜커머스",
+    "source": "SNS",
+    "category": "뷰티",
+    "product": "시카 크림",
+    "age": "50대 이상",
+    "grade": "VIP",
+    "sales": 864000,
+    "profit": 344100,
+    "qty": 12,
+    "rating": 4.4
+  },
+  {
+    "region": "강원/제주",
+    "channel": "라이브커머스",
+    "source": "추천인",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "20대",
+    "grade": "일반",
+    "sales": 810000,
+    "profit": 253500,
+    "qty": 18,
+    "rating": 4.8
+  },
+  {
+    "region": "충청권",
+    "channel": "자사몰",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "저당 그래놀라",
+    "age": "30대",
+    "grade": "일반",
+    "sales": 360000,
+    "profit": 120200,
+    "qty": 8,
+    "rating": 4.6
+  },
+  {
+    "region": "충청권",
+    "channel": "자사몰",
+    "source": "이메일",
+    "category": "생활",
+    "product": "스테인리스 텀블러",
+    "age": "20대",
+    "grade": "일반",
+    "sales": 384000,
+    "profit": 110600,
+    "qty": 12,
+    "rating": 4.9
+  },
+  {
+    "region": "호남권",
+    "channel": "소셜커머스",
+    "source": "자연유입",
+    "category": "패션",
+    "product": "경량 패딩",
+    "age": "10대",
+    "grade": "일반",
+    "sales": 630000,
+    "profit": 208600,
+    "qty": 14,
+    "rating": 4.1
+  },
+  {
+    "region": "충청권",
+    "channel": "소셜커머스",
+    "source": "이메일",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "50대 이상",
+    "grade": "골드",
+    "sales": 936000,
+    "profit": 251500,
+    "qty": 13,
+    "rating": 4.6
+  },
+  {
+    "region": "충청권",
+    "channel": "라이브커머스",
+    "source": "SNS",
+    "category": "생활",
+    "product": "극세사 타월",
+    "age": "10대",
+    "grade": "VIP",
+    "sales": 576000,
+    "profit": 167200,
+    "qty": 18,
+    "rating": 4.3
+  },
+  {
+    "region": "영남권",
+    "channel": "오픈마켓",
+    "source": "SNS",
+    "category": "패션",
+    "product": "와이드 슬랙스",
+    "age": "40대",
+    "grade": "골드",
+    "sales": 288000,
+    "profit": 94200,
+    "qty": 4,
+    "rating": 4.7
+  },
+  {
+    "region": "수도권",
+    "channel": "오픈마켓",
+    "source": "추천인",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "10대",
+    "grade": "일반",
+    "sales": 224000,
+    "profit": 59500,
+    "qty": 7,
+    "rating": 4.0
+  },
+  {
+    "region": "수도권",
+    "channel": "라이브커머스",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "40대",
+    "grade": "골드",
+    "sales": 360000,
+    "profit": 141700,
+    "qty": 5,
+    "rating": 4.4
+  },
+  {
+    "region": "수도권",
+    "channel": "소셜커머스",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "10대",
+    "grade": "VIP",
+    "sales": 64000,
+    "profit": 26100,
+    "qty": 2,
+    "rating": 4.4
+  },
+  {
+    "region": "영남권",
+    "channel": "자사몰",
+    "source": "이메일",
+    "category": "뷰티",
+    "product": "수분 세럼",
+    "age": "40대",
+    "grade": "VIP",
+    "sales": 290000,
+    "profit": 118800,
+    "qty": 5,
+    "rating": 3.9
+  },
+  {
+    "region": "강원/제주",
+    "channel": "소셜커머스",
+    "source": "추천인",
+    "category": "패션",
+    "product": "경량 패딩",
+    "age": "50대 이상",
+    "grade": "VIP",
+    "sales": 585000,
+    "profit": 235000,
+    "qty": 13,
+    "rating": 4.2
+  },
+  {
+    "region": "영남권",
+    "channel": "라이브커머스",
+    "source": "검색광고",
+    "category": "뷰티",
+    "product": "톤업 선크림",
+    "age": "20대",
+    "grade": "일반",
+    "sales": 432000,
+    "profit": 176900,
+    "qty": 24,
+    "rating": 4.0
+  },
+  {
+    "region": "강원/제주",
+    "channel": "소셜커머스",
+    "source": "추천인",
+    "category": "패션",
+    "product": "경량 패딩",
+    "age": "10대",
+    "grade": "일반",
+    "sales": 72000,
+    "profit": 15900,
+    "qty": 3,
+    "rating": 4.3
+  },
+  {
+    "region": "영남권",
+    "channel": "라이브커머스",
+    "source": "이메일",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "20대",
+    "grade": "골드",
+    "sales": 720000,
+    "profit": 282200,
+    "qty": 10,
+    "rating": 3.9
+  },
+  {
+    "region": "영남권",
+    "channel": "자사몰",
+    "source": "검색광고",
+    "category": "뷰티",
+    "product": "톤업 선크림",
+    "age": "20대",
+    "grade": "골드",
+    "sales": 576000,
+    "profit": 143900,
+    "qty": 8,
+    "rating": 4.1
+  },
+  {
+    "region": "충청권",
+    "channel": "소셜커머스",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "저당 그래놀라",
+    "age": "10대",
+    "grade": "VIP",
+    "sales": 180000,
+    "profit": 64400,
+    "qty": 4,
+    "rating": 4.6
+  },
+  {
+    "region": "영남권",
+    "channel": "자사몰",
+    "source": "추천인",
+    "category": "뷰티",
+    "product": "시카 크림",
+    "age": "50대 이상",
+    "grade": "일반",
+    "sales": 768000,
+    "profit": 261700,
+    "qty": 24,
+    "rating": 3.8
+  },
+  {
+    "region": "강원/제주",
+    "channel": "소셜커머스",
+    "source": "자연유입",
+    "category": "패션",
+    "product": "와이드 슬랙스",
+    "age": "10대",
+    "grade": "골드",
+    "sales": 1224000,
+    "profit": 377500,
+    "qty": 17,
+    "rating": 4.1
+  },
+  {
+    "region": "충청권",
+    "channel": "소셜커머스",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "저당 그래놀라",
+    "age": "30대",
+    "grade": "VIP",
+    "sales": 352000,
+    "profit": 124600,
+    "qty": 11,
+    "rating": 4.8
+  },
+  {
+    "region": "수도권",
+    "channel": "소셜커머스",
+    "source": "이메일",
+    "category": "생활",
+    "product": "극세사 타월",
+    "age": "10대",
+    "grade": "VIP",
+    "sales": 90000,
+    "profit": 21400,
+    "qty": 2,
+    "rating": 4.1
+  },
+  {
+    "region": "호남권",
+    "channel": "소셜커머스",
+    "source": "검색광고",
+    "category": "생활",
+    "product": "아로마 디퓨저",
+    "age": "20대",
+    "grade": "골드",
+    "sales": 48000,
+    "profit": 15500,
+    "qty": 2,
+    "rating": 4.5
+  },
+  {
+    "region": "강원/제주",
+    "channel": "오픈마켓",
+    "source": "SNS",
+    "category": "패션",
+    "product": "와이드 슬랙스",
+    "age": "30대",
+    "grade": "VIP",
+    "sales": 1080000,
+    "profit": 342300,
+    "qty": 15,
+    "rating": 3.8
+  },
+  {
+    "region": "수도권",
+    "channel": "소셜커머스",
+    "source": "검색광고",
+    "category": "뷰티",
+    "product": "톤업 선크림",
+    "age": "20대",
+    "grade": "골드",
+    "sales": 252000,
+    "profit": 66800,
+    "qty": 14,
+    "rating": 4.8
+  },
+  {
+    "region": "호남권",
+    "channel": "오픈마켓",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "50대 이상",
+    "grade": "일반",
+    "sales": 736000,
+    "profit": 223100,
+    "qty": 23,
+    "rating": 4.4
+  },
+  {
+    "region": "수도권",
+    "channel": "라이브커머스",
+    "source": "자연유입",
+    "category": "생활",
+    "product": "스테인리스 텀블러",
+    "age": "30대",
+    "grade": "VIP",
+    "sales": 1160000,
+    "profit": 428300,
+    "qty": 20,
+    "rating": 4.0
+  },
+  {
+    "region": "호남권",
+    "channel": "오픈마켓",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "50대 이상",
+    "grade": "골드",
+    "sales": 720000,
+    "profit": 201400,
+    "qty": 10,
+    "rating": 4.5
+  },
+  {
+    "region": "영남권",
+    "channel": "오픈마켓",
+    "source": "이메일",
+    "category": "식품",
+    "product": "저당 그래놀라",
+    "age": "40대",
+    "grade": "일반",
+    "sales": 1044000,
+    "profit": 308400,
+    "qty": 18,
+    "rating": 4.9
+  },
+  {
+    "region": "호남권",
+    "channel": "소셜커머스",
+    "source": "SNS",
+    "category": "생활",
+    "product": "스테인리스 텀블러",
+    "age": "40대",
+    "grade": "일반",
+    "sales": 792000,
+    "profit": 249200,
+    "qty": 11,
+    "rating": 4.9
+  },
+  {
+    "region": "호남권",
+    "channel": "자사몰",
+    "source": "이메일",
+    "category": "패션",
+    "product": "경량 패딩",
+    "age": "40대",
+    "grade": "일반",
+    "sales": 608000,
+    "profit": 239500,
+    "qty": 19,
+    "rating": 4.8
+  },
+  {
+    "region": "충청권",
+    "channel": "라이브커머스",
+    "source": "이메일",
+    "category": "패션",
+    "product": "와이드 슬랙스",
+    "age": "40대",
+    "grade": "VIP",
+    "sales": 504000,
+    "profit": 118400,
+    "qty": 21,
+    "rating": 4.7
+  },
+  {
+    "region": "호남권",
+    "channel": "자사몰",
+    "source": "이메일",
+    "category": "뷰티",
+    "product": "시카 크림",
+    "age": "10대",
+    "grade": "일반",
+    "sales": 1276000,
+    "profit": 377700,
+    "qty": 22,
+    "rating": 4.2
+  },
+  {
+    "region": "수도권",
+    "channel": "소셜커머스",
+    "source": "SNS",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "30대",
+    "grade": "일반",
+    "sales": 432000,
+    "profit": 132500,
+    "qty": 24,
+    "rating": 3.9
+  },
+  {
+    "region": "영남권",
+    "channel": "소셜커머스",
+    "source": "이메일",
+    "category": "뷰티",
+    "product": "시카 크림",
+    "age": "20대",
+    "grade": "일반",
+    "sales": 64000,
+    "profit": 18700,
+    "qty": 2,
+    "rating": 4.3
+  },
+  {
+    "region": "강원/제주",
+    "channel": "오픈마켓",
+    "source": "SNS",
+    "category": "패션",
+    "product": "오버핏 후드티",
+    "age": "40대",
+    "grade": "VIP",
+    "sales": 900000,
+    "profit": 309500,
+    "qty": 20,
+    "rating": 4.1
+  },
+  {
+    "region": "충청권",
+    "channel": "오픈마켓",
+    "source": "검색광고",
+    "category": "식품",
+    "product": "저당 그래놀라",
+    "age": "40대",
+    "grade": "골드",
+    "sales": 648000,
+    "profit": 143800,
+    "qty": 9,
+    "rating": 4.8
+  },
+  {
+    "region": "영남권",
+    "channel": "소셜커머스",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "10대",
+    "grade": "일반",
+    "sales": 1008000,
+    "profit": 272200,
+    "qty": 14,
+    "rating": 4.8
+  },
+  {
+    "region": "수도권",
+    "channel": "소셜커머스",
+    "source": "추천인",
+    "category": "생활",
+    "product": "극세사 타월",
+    "age": "10대",
+    "grade": "VIP",
+    "sales": 696000,
+    "profit": 194300,
+    "qty": 12,
+    "rating": 4.6
+  },
+  {
+    "region": "영남권",
+    "channel": "라이브커머스",
+    "source": "SNS",
+    "category": "뷰티",
+    "product": "톤업 선크림",
+    "age": "20대",
+    "grade": "VIP",
+    "sales": 1080000,
+    "profit": 417500,
+    "qty": 24,
+    "rating": 4.9
+  },
+  {
+    "region": "영남권",
+    "channel": "자사몰",
+    "source": "검색광고",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "30대",
+    "grade": "골드",
+    "sales": 1800000,
+    "profit": 672300,
+    "qty": 25,
+    "rating": 4.6
+  },
+  {
+    "region": "충청권",
+    "channel": "소셜커머스",
+    "source": "SNS",
+    "category": "뷰티",
+    "product": "톤업 선크림",
+    "age": "20대",
+    "grade": "일반",
+    "sales": 864000,
+    "profit": 212800,
+    "qty": 12,
+    "rating": 4.9
+  },
+  {
+    "region": "호남권",
+    "channel": "라이브커머스",
+    "source": "추천인",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "10대",
+    "grade": "골드",
+    "sales": 544000,
+    "profit": 210000,
+    "qty": 17,
+    "rating": 4.1
+  },
+  {
+    "region": "호남권",
+    "channel": "라이브커머스",
+    "source": "검색광고",
+    "category": "뷰티",
+    "product": "수분 세럼",
+    "age": "40대",
+    "grade": "일반",
+    "sales": 600000,
+    "profit": 235200,
+    "qty": 25,
+    "rating": 4.7
+  },
+  {
+    "region": "충청권",
+    "channel": "소셜커머스",
+    "source": "추천인",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "10대",
+    "grade": "VIP",
+    "sales": 180000,
+    "profit": 52900,
+    "qty": 4,
+    "rating": 4.7
+  },
+  {
+    "region": "강원/제주",
+    "channel": "오픈마켓",
+    "source": "검색광고",
+    "category": "패션",
+    "product": "와이드 슬랙스",
+    "age": "40대",
+    "grade": "VIP",
+    "sales": 58000,
+    "profit": 23000,
+    "qty": 1,
+    "rating": 4.5
+  },
+  {
+    "region": "충청권",
+    "channel": "소셜커머스",
+    "source": "검색광고",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "10대",
+    "grade": "일반",
+    "sales": 252000,
+    "profit": 62500,
+    "qty": 14,
+    "rating": 4.9
+  },
+  {
+    "region": "강원/제주",
+    "channel": "소셜커머스",
+    "source": "이메일",
+    "category": "패션",
+    "product": "와이드 슬랙스",
+    "age": "20대",
+    "grade": "골드",
+    "sales": 480000,
+    "profit": 170000,
+    "qty": 15,
+    "rating": 4.7
+  },
+  {
+    "region": "충청권",
+    "channel": "오픈마켓",
+    "source": "자연유입",
+    "category": "뷰티",
+    "product": "시카 크림",
+    "age": "40대",
+    "grade": "일반",
+    "sales": 900000,
+    "profit": 367000,
+    "qty": 20,
+    "rating": 4.1
+  },
+  {
+    "region": "충청권",
+    "channel": "자사몰",
+    "source": "자연유입",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "30대",
+    "grade": "일반",
+    "sales": 704000,
+    "profit": 231500,
+    "qty": 22,
+    "rating": 5.0
+  },
+  {
+    "region": "수도권",
+    "channel": "자사몰",
+    "source": "추천인",
+    "category": "뷰티",
+    "product": "시카 크림",
+    "age": "20대",
+    "grade": "일반",
+    "sales": 216000,
+    "profit": 56700,
+    "qty": 3,
+    "rating": 4.6
+  },
+  {
+    "region": "영남권",
+    "channel": "라이브커머스",
+    "source": "SNS",
+    "category": "패션",
+    "product": "오버핏 후드티",
+    "age": "50대 이상",
+    "grade": "일반",
+    "sales": 1450000,
+    "profit": 379100,
+    "qty": 25,
+    "rating": 4.1
+  },
+  {
+    "region": "수도권",
+    "channel": "오픈마켓",
+    "source": "검색광고",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "30대",
+    "grade": "일반",
+    "sales": 290000,
+    "profit": 78300,
+    "qty": 5,
+    "rating": 4.0
+  },
+  {
+    "region": "강원/제주",
+    "channel": "자사몰",
+    "source": "검색광고",
+    "category": "식품",
+    "product": "단백질 쉐이크",
+    "age": "40대",
+    "grade": "골드",
+    "sales": 192000,
+    "profit": 44300,
+    "qty": 6,
+    "rating": 4.7
+  },
+  {
+    "region": "강원/제주",
+    "channel": "자사몰",
+    "source": "이메일",
+    "category": "식품",
+    "product": "유기농 말차",
+    "age": "30대",
+    "grade": "골드",
+    "sales": 342000,
+    "profit": 106200,
+    "qty": 19,
+    "rating": 4.1
+  },
+  {
+    "region": "호남권",
+    "channel": "자사몰",
+    "source": "검색광고",
+    "category": "뷰티",
+    "product": "수분 세럼",
+    "age": "30대",
+    "grade": "VIP",
+    "sales": 720000,
+    "profit": 219800,
+    "qty": 16,
+    "rating": 3.9
+  },
+  {
+    "region": "충청권",
+    "channel": "소셜커머스",
+    "source": "이메일",
+    "category": "패션",
+    "product": "오버핏 후드티",
+    "age": "50대 이상",
+    "grade": "골드",
+    "sales": 160000,
+    "profit": 55200,
+    "qty": 5,
+    "rating": 4.5
+  },
+  {
+    "region": "강원/제주",
+    "channel": "오픈마켓",
+    "source": "자연유입",
+    "category": "생활",
+    "product": "극세사 타월",
+    "age": "40대",
+    "grade": "일반",
+    "sales": 900000,
+    "profit": 215900,
+    "qty": 20,
+    "rating": 4.6
+  }
+];
 
-    // 필터 상태
     const state = {
       region: new Set(),
       channel: new Set(),
@@ -795,7 +2345,6 @@
       renderActiveFilters();
       updateKPIs(rows);
 
-      // 1) 채널별
       const chMap = groupSum(rows, "channel");
       const chEntries = [...chMap.entries()].sort((a, b) => b[1].sales - a[1].sales);
       const selectedChannel = state.channel.size === 1 ? [...state.channel][0] : null;
@@ -808,7 +2357,6 @@
         (val) => toggleSingleFilter("channel", val)
       );
 
-      // 2) 상품별
       const prMap = groupSum(rows, "product");
       const prEntries = [...prMap.entries()].sort((a, b) => b[1].sales - a[1].sales);
       buildBarChart(
@@ -820,7 +2368,6 @@
         (val) => toggleSingleFilter("product", val)
       );
 
-      // 3) 카테고리별 (실매출액, 영업이익, 판매수량)
       const catMap = groupSum(rows, "category");
       const catEntries = [...catMap.entries()].sort((a, b) => b[1].sales - a[1].sales);
       buildComboChart(
@@ -832,19 +2379,17 @@
         state.category
       );
 
-      // 4) 고객 연령대별 판매수량
       const ageMap = groupSum(rows, "age");
       const ageEntries = [...ageMap.entries()].sort((a, b) => b[1].qty - a[1].qty);
       buildDonutChart(
         "ageChart",
         ageEntries.map((e) => e[0]),
         ageEntries.map((e) => e[1].qty),
-        ["#0d2f81", "#1288ff", "#f26522", "#6b21a8"],
+        ["#0d2f81", "#1288ff", "#f26522", "#6b21a8", "#059669"],
         state.age,
         (val) => toggleSingleFilter("age", val)
       );
 
-      // 5) 회원 등급별 판매수량
       const gradeMap = groupSum(rows, "grade");
       const gradeEntries = [...gradeMap.entries()].sort((a, b) => b[1].qty - a[1].qty);
       buildDonutChart(
